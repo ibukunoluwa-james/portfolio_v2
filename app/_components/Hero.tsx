@@ -9,6 +9,8 @@ export default function Hero() {
     >
       <div
         style={{
+          maxWidth: 1200,
+          margin: "0 auto",
           display: "grid",
           gridTemplateColumns: "1.1fr 1fr",
           gap: 48,

@@ -122,6 +122,7 @@ export default function Projects() {
         padding: "88px 52px",
       }}
     >
+      <div style={{ maxWidth: 1200, margin: "0 auto" }}>
       {/* Section Header */}
       <div style={{ textAlign: "center", marginBottom: 20 }}>
         <div
@@ -374,6 +375,8 @@ export default function Projects() {
         >
           View all projects
         </a>
+      </div>
+
       </div>
 
       <style>{`

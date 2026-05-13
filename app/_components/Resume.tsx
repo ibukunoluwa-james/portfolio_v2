@@ -200,6 +200,7 @@ export default function Resume() {
         padding: "88px 52px",
       }}
     >
+      <div style={{ maxWidth: 1200, margin: "0 auto" }}>
       {/* Header Row */}
       <div
         style={{
@@ -464,6 +465,8 @@ export default function Resume() {
             </div>
           </div>
         </div>
+      </div>
+
       </div>
 
       <style>{`

@@ -73,6 +73,7 @@ export default function Contact() {
         padding: "88px 52px",
       }}
     >
+      <div style={{ maxWidth: 1200, margin: "0 auto" }}>
       {/* Section Header */}
       <div style={{ textAlign: "center", marginBottom: 60 }}>
         <div
@@ -109,18 +110,15 @@ export default function Contact() {
         </p>
       </div>
 
-      {/* Inner Container */}
+      {/* Grid */}
       <div
-        style={{ maxWidth: 920, margin: "0 auto" }}
+        style={{
+          display: "grid",
+          gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.5fr)",
+          gap: 28,
+        }}
+        className="contact-grid"
       >
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.5fr)",
-            gap: 28,
-          }}
-          className="contact-grid"
-        >
           {/* Left Column */}
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             {/* Availability Banner */}

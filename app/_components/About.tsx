@@ -24,6 +24,7 @@ export default function About() {
         padding: "88px 52px",
       }}
     >
+      <div style={{ maxWidth: 1200, margin: "0 auto" }}>
       {/* Section Header */}
       <div style={{ textAlign: "center", marginBottom: 64 }}>
         <div
@@ -229,6 +230,8 @@ export default function About() {
             </div>
           </div>
         </div>
+      </div>
+
       </div>
 
       <style>{`

@@ -22,11 +22,18 @@ export default function Navigation() {
         background: "var(--color-background-primary)",
         borderBottom: "0.5px solid var(--color-border-tertiary)",
         padding: "0 52px",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
       }}
     >
+      <div
+        style={{
+          maxWidth: 1200,
+          margin: "0 auto",
+          height: "100%",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+        }}
+      >
       {/* Logo */}
       <a href="#home" style={{ textDecoration: "none" }}>
         <span
@@ -110,6 +117,7 @@ export default function Navigation() {
           <line x1="3" y1="18" x2="21" y2="18" />
         </svg>
       </button>
+      </div>
 
       {/* Mobile Menu */}
       {menuOpen && (
