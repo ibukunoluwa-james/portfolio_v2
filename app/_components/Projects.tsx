@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 
 const projects = [
   {
@@ -9,6 +10,7 @@ const projects = [
       "High-fidelity recreation of the Apple iPhone 15 Pro marketing page — GSAP scroll-triggered animations, a synced video carousel, and an interactive 3D model viewer built with Three.js and React Three Fiber.",
     category: "Frontend",
     color: "#F5F5F7",
+    image: "/projects/apple.png",
     stack: [
       { label: "React", hi: true },
       { label: "Three.js", hi: true },
@@ -23,11 +25,12 @@ const projects = [
     repo: "https://github.com/ibukunoluwa-james/apple",
   },
   {
-    title: "Revo — Revenue Platform",
+    title: "Revo Platform",
     description:
-      "Working prototype of Revo, a subnational revenue collection platform addressing Nigeria's ₦2.3T IGR leakage. Secure JWT auth, Prisma-backed ledger, and dashboards for ledger-level visibility.",
+      "Working prototype of Revo, a subnational revenue collection platform addressing Nigeria's IGR leakage. Secure JWT auth, Prisma-backed ledger, and dashboards for ledger-level visibility.",
     category: "Full-stack",
     color: "#EDF2FB",
+    image: "/projects/revo.png",
     stack: [
       { label: "Next.js", hi: true },
       { label: "TypeScript", hi: true },
@@ -47,6 +50,7 @@ const projects = [
       "Dark-themed AI landing page with parallax effects, gradient-heavy UI, and a fully responsive roadmap.",
     category: "Frontend",
     color: "#F0EEFF",
+    image: "/projects/brainwave.png",
     stack: [
       { label: "React", hi: true },
       { label: "Tailwind", hi: true },
@@ -59,21 +63,22 @@ const projects = [
     repo: "https://github.com/ibukunoluwa-james/brainwave",
   },
   {
-    title: "Where's Waldo",
+    title: "Revo Marketing",
     description:
-      "Full-stack photo-tagging game with a React + Vite client and an Express + Prisma backend tracking persistent scores.",
-    category: "Full-stack",
-    color: "#FFF8F0",
+      "Marketing site for Revo — Nigeria's subnational revenue intelligence platform. Built with Framer Motion for scroll-driven storytelling.",
+    category: "Frontend",
+    color: "#0B1B3A",
+    image: "/projects/revo-marketing.png",
     stack: [
-      { label: "React", hi: true },
-      { label: "Express", hi: true },
-      { label: "Prisma", hi: false },
+      { label: "Next.js", hi: true },
+      { label: "Framer Motion", hi: true },
+      { label: "Radix UI", hi: false },
     ],
     featured: false,
     cols: "span 4",
     thumbH: 140,
-    demo: "https://node-waldo.vercel.app",
-    repo: "https://github.com/ibukunoluwa-james/nodeWaldo",
+    demo: "https://revo-beta.vercel.app",
+    repo: "https://github.com/ibukunoluwa-james/Revo",
   },
   {
     title: "Impact Tracker",
@@ -81,6 +86,7 @@ const projects = [
       "High-performance FastAPI backend for event-study analytics. Anchors cross-asset intraday prices to high-impact macro release timestamps (CPI, NFP, Fed).",
     category: "Backend",
     color: "#EDFAF3",
+    image: "",
     stack: [
       { label: "FastAPI", hi: true },
       { label: "Pandas", hi: true },
@@ -237,9 +243,20 @@ export default function Projects() {
                 height: project.thumbH,
                 position: "relative",
                 overflow: "hidden",
+                background: project.color,
               }}
             >
-              <CSSPattern color={project.color} />
+              {project.image ? (
+                <Image
+                  src={project.image}
+                  alt={`${project.title} preview`}
+                  fill
+                  sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 600px"
+                  style={{ objectFit: "cover", objectPosition: "top" }}
+                />
+              ) : (
+                <CSSPattern color={project.color} />
+              )}
 
               {/* Category tag */}
               <span
