@@ -4,79 +4,97 @@ import { useState } from "react";
 
 const projects = [
   {
-    title: "Analytics Dashboard",
+    title: "Apple iPhone 15 Pro",
     description:
-      "A real-time data visualization platform built for a SaaS client, featuring custom charts, advanced filters, and team collaboration tools. Handles 50k+ events per day with sub-100ms query times.",
-    category: "Full-stack",
-    color: "#FDF0E8",
+      "High-fidelity recreation of the Apple iPhone 15 Pro marketing page — GSAP scroll-triggered animations, a synced video carousel, and an interactive 3D model viewer built with Three.js and React Three Fiber.",
+    category: "Frontend",
+    color: "#F5F5F7",
     stack: [
       { label: "React", hi: true },
-      { label: "Node.js", hi: true },
-      { label: "PostgreSQL", hi: false },
-      { label: "Tailwind", hi: false },
-      { label: "Redis", hi: false },
+      { label: "Three.js", hi: true },
+      { label: "R3F", hi: true },
+      { label: "GSAP", hi: false },
+      { label: "Vite", hi: false },
     ],
     featured: true,
     cols: "span 7",
     thumbH: 240,
+    demo: "https://apple-silk-kappa.vercel.app",
+    repo: "https://github.com/ibukunoluwa-james/apple",
   },
   {
-    title: "Storefront Platform",
+    title: "Revo — Revenue Platform",
     description:
-      "Full-featured e-commerce with product management, cart, Stripe payments, and a custom CMS for store owners.",
+      "Working prototype of Revo, a subnational revenue collection platform addressing Nigeria's ₦2.3T IGR leakage. Secure JWT auth, Prisma-backed ledger, and dashboards for ledger-level visibility.",
     category: "Full-stack",
     color: "#EDF2FB",
     stack: [
       { label: "Next.js", hi: true },
       { label: "TypeScript", hi: true },
-      { label: "Stripe", hi: false },
+      { label: "Prisma", hi: true },
+      { label: "JWT", hi: false },
+      { label: "Tailwind", hi: false },
     ],
     featured: false,
     cols: "span 5",
     thumbH: 180,
+    demo: "https://revo-mvp.vercel.app",
+    repo: "https://github.com/ibukunoluwa-james/Revo_mvp",
   },
   {
-    title: "UI Component Library",
-    description: "",
+    title: "Brainwave",
+    description:
+      "Dark-themed AI landing page with parallax effects, gradient-heavy UI, and a fully responsive roadmap.",
     category: "Frontend",
     color: "#F0EEFF",
     stack: [
       { label: "React", hi: true },
-      { label: "Storybook", hi: false },
+      { label: "Tailwind", hi: true },
+      { label: "Parallax", hi: false },
     ],
     featured: false,
     cols: "span 4",
     thumbH: 140,
+    demo: "https://brainwave-rouge-chi.vercel.app",
+    repo: "https://github.com/ibukunoluwa-james/brainwave",
   },
   {
-    title: "Habit Tracker App",
-    description: "",
-    category: "Mobile",
-    color: "#EDFAF3",
-    stack: [
-      { label: "React Native", hi: true },
-      { label: "SQLite", hi: false },
-    ],
-    featured: false,
-    cols: "span 4",
-    thumbH: 140,
-  },
-  {
-    title: "REST API Boilerplate",
-    description: "",
-    category: "Backend",
+    title: "Where's Waldo",
+    description:
+      "Full-stack photo-tagging game with a React + Vite client and an Express + Prisma backend tracking persistent scores.",
+    category: "Full-stack",
     color: "#FFF8F0",
     stack: [
-      { label: "Node.js", hi: true },
-      { label: "Docker", hi: false },
+      { label: "React", hi: true },
+      { label: "Express", hi: true },
+      { label: "Prisma", hi: false },
     ],
     featured: false,
     cols: "span 4",
     thumbH: 140,
+    demo: "https://node-waldo.vercel.app",
+    repo: "https://github.com/ibukunoluwa-james/nodeWaldo",
+  },
+  {
+    title: "Impact Tracker",
+    description:
+      "High-performance FastAPI backend for event-study analytics. Anchors cross-asset intraday prices to high-impact macro release timestamps (CPI, NFP, Fed).",
+    category: "Backend",
+    color: "#EDFAF3",
+    stack: [
+      { label: "FastAPI", hi: true },
+      { label: "Pandas", hi: true },
+      { label: "Python", hi: false },
+    ],
+    featured: false,
+    cols: "span 4",
+    thumbH: 140,
+    demo: "",
+    repo: "https://github.com/ibukunoluwa-james/impact_tracker",
   },
 ];
 
-const filters = ["All", "Full-stack", "Frontend", "UI/UX"];
+const filters = ["All", "Full-stack", "Frontend", "Backend"];
 
 function CSSPattern({ color }: { color: string }) {
   return (
@@ -326,7 +344,11 @@ export default function Projects() {
                   </span>
                 ))}
               </div>
-              <div
+              <a
+                href={project.demo || project.repo}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open ${project.title}`}
                 style={{
                   width: 32,
                   height: 32,
@@ -338,6 +360,7 @@ export default function Projects() {
                   justifyContent: "center",
                   marginLeft: 12,
                   flexShrink: 0,
+                  textDecoration: "none",
                 }}
               >
                 <svg
@@ -352,7 +375,7 @@ export default function Projects() {
                 >
                   <path d="M1 11L11 1M11 1H3M11 1V9" />
                 </svg>
-              </div>
+              </a>
             </div>
           </div>
         ))}
@@ -361,7 +384,9 @@ export default function Projects() {
       {/* View All Button */}
       <div style={{ textAlign: "center", marginTop: 36 }}>
         <a
-          href="/projects"
+          href="https://github.com/ibukunoluwa-james"
+          target="_blank"
+          rel="noopener noreferrer"
           style={{
             display: "inline-block",
             padding: "12px 32px",
@@ -373,7 +398,7 @@ export default function Projects() {
             background: "transparent",
           }}
         >
-          View all projects
+          View all on GitHub
         </a>
       </div>
 
