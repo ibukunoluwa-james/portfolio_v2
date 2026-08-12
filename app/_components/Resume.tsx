@@ -1,68 +1,56 @@
 const workExperience = [
   {
-    role: "Software Engineer (Frontend)",
-    date: "2025 – present",
-    company: "Quantum Leap",
+    role: "Software Engineer Intern",
+    date: "Jul 2026 – Present",
+    company: "ITEX Integrated Services · FinTech, Lagos",
     description:
-      "Developing responsive and high-performance user interfaces using React for client-facing applications. Collaborating closely with backend engineers to integrate APIs and deliver seamless user experiences. Improved frontend performance, fixed bugs, and implemented new features in fast-paced, production environments while maintaining clean and scalable code.",
+      "Embedded in the Node.js team building Track Money, a payment platform at one of Nigeria's pioneer POS and digital payment companies, licensed by the Central Bank of Nigeria. Participating in architecture discussions and daily standups, gaining direct exposure to how a production-grade fintech backend is designed and operated at scale.",
   },
   {
-    role: "Full-Stack Developer (Projects)",
-    date: "2023 – present",
-    company: "Independent",
+    role: "Software Developer",
+    date: "Jan 2025 – Sep 2025",
+    company: "Quantum Leap · Remote",
     description:
-      "Architected and built full-stack applications using Django, Vite + React, and REST APIs, focusing on scalability and maintainability. Implemented secure authentication systems and optimized frontend performance for seamless user experiences. Delivered end-to-end solutions from design to deployment while applying modern software engineering best practices.",
-  },
-  {
-    role: "Frontend Developer (React)",
-    date: "2022 – present",
-    company: "Freelance / Self-Driven",
-    description:
-      "Engineered responsive and high-performance user interfaces using React and JavaScript, improving usability and accessibility. Translated design concepts into functional interfaces while maintaining clean, reusable code. Continuously enhanced frontend architecture through component-based design and performance optimization techniques.",
+      "Built the frontend for a client project as the sole frontend developer: translated Figma designs into React components, page layouts, data tables, and multi-step form screens, keeping the UI consistent across all views. Implemented auth-aware views and protected routing, wiring login, logout, and session persistence flows against the backend API. Worked directly with the project lead to clarify requirements and adjust implementation when designs changed mid-build.",
   },
 ];
 
 const education = [
   {
     role: "BSc Computer Science",
-    date: "2024 – 2028",
-    company: "Covenant University",
+    date: "Expected 2028",
+    company: "Covenant University, Ota",
     description:
-      "Building a strong foundation in data structures, algorithms, and operating systems. Transitioned from Industrial Mathematics, leveraging a solid background in mathematics, physics, and analytical problem-solving to excel in software engineering.",
-  },
-  {
-    role: "Self-Taught Software Development",
-    date: "2021 – present",
-    company: "freeCodeCamp, Harvard Online & Technical Documentation",
-    description:
-      "Developed practical software engineering skills through hands-on projects and structured courses. Gained experience in JavaScript, React, and full-stack development by consistently building and deploying real-world applications.",
+      "CGPA: 4.96 / 5.00 — First Class Honours. Relevant coursework: Operating Systems, Data Structures & Algorithms, Software Engineering.",
   },
 ];
 
 const techSkills = [
-  { name: "React", pct: 90 },
-  { name: "JavaScript (ES6+)", pct: 88 },
-  { name: "TypeScript", pct: 80 },
-  { name: "Tailwind CSS", pct: 92 },
+  { name: "TypeScript / JavaScript", pct: 90 },
+  { name: "Python", pct: 82 },
+  { name: "React / Next.js", pct: 88 },
+  { name: "Express.js / Node.js", pct: 85 },
+  { name: "FastAPI", pct: 80 },
+  { name: "SQL / PostgreSQL", pct: 82 },
   { name: "Rust", pct: 65 },
-  { name: "REST APIs", pct: 82 },
-  { name: "SQL / Database Design", pct: 78 },
-  { name: "Git & Version Control", pct: 85 },
+  { name: "HTML / CSS", pct: 92 },
 ];
 
 const toolsHighlighted = [
   "Git & GitHub",
-  "VS Code",
   "Vercel",
+  "Netlify",
 ];
 
 const toolsNeutral = [
   "Docker",
-  "CI/CD (GitHub Actions)",
-  "REST APIs",
-  "GraphQL",
-  "Jest",
-  "Linux",
+  "Docker Compose",
+  "GitHub Actions",
+  "Redis",
+  "BullMQ",
+  "Prisma",
+  "SQLAlchemy",
+  "Socket.IO",
 ];
 
 const softSkills = [
@@ -72,6 +60,21 @@ const softSkills = [
   "Teamwork",
   "Attention to detail",
   "Self-directed",
+];
+
+const leadership = [
+  {
+    role: "Student Council Representative",
+    company: "Covenant University",
+    description:
+      "Represented the student body in faculty meetings and coordinated between students and university administration.",
+  },
+  {
+    role: "Course Representative, Computer Science",
+    company: "Covenant University",
+    description:
+      "Liaised between classmates and lecturers, organized study groups, and coordinated course logistics for a cohort of 180+ students.",
+  },
 ];
 
 function TimelineItem({
@@ -247,7 +250,7 @@ export default function Resume() {
         </div>
 
         <a
-          href="/assets/jordan-davies-cv.pdf"
+          href="/assets/Ibukunoluwa James Resume.pdf"
           download
           style={{
             display: "inline-flex",
@@ -460,6 +463,55 @@ export default function Resume() {
                   >
                     {s}
                   </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Card 4 — Leadership */}
+          <div
+            style={{
+              background: "var(--color-background-secondary)",
+              border: "0.5px solid var(--color-border-tertiary)",
+              borderRadius: 12,
+              padding: 22,
+            }}
+          >
+            <div style={{ fontSize: 13, fontWeight: 500, marginBottom: 16 }}>
+              Leadership
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+              {leadership.map((l) => (
+                <div key={l.role}>
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "flex-start",
+                      marginBottom: 4,
+                    }}
+                  >
+                    <span style={{ fontSize: 13, fontWeight: 500 }}>{l.role}</span>
+                  </div>
+                  <div
+                    style={{
+                      fontSize: 12,
+                      color: "#C95A14",
+                      fontWeight: 500,
+                      marginBottom: 4,
+                    }}
+                  >
+                    {l.company}
+                  </div>
+                  <div
+                    style={{
+                      fontSize: 12,
+                      color: "var(--color-text-secondary)",
+                      lineHeight: 1.7,
+                    }}
+                  >
+                    {l.description}
+                  </div>
                 </div>
               ))}
             </div>
