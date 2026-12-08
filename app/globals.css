@@ -188,41 +188,6 @@ body {
   opacity: 0.28;
 }
 
-/* ---------- Availability pill: a arc orbits the border ---------- */
-@property --signal-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-.availability-signal::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  padding: 1.5px;
-  border-radius: inherit;
-  pointer-events: none;
-  background: conic-gradient(
-    from var(--signal-angle),
-    transparent 0deg 250deg,
-    color-mix(in srgb, var(--accent) 35%, transparent) 300deg,
-    var(--accent) 350deg,
-    transparent 360deg
-  );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000 0 0) content-box exclude,
-    linear-gradient(#000 0 0);
-  animation: signal-orbit 3.2s linear infinite;
-}
-@keyframes signal-orbit {
-  to {
-    --signal-angle: 360deg;
-  }
-}
-
 /* ---------- Entrances ---------- */
 .hero-line > span {
   display: block;
@@ -304,9 +269,6 @@ html.js .media-reveal:not(.in) .media-settle {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-delay: 0s !important;
-  }
-  .availability-signal::before {
-    animation: none !important;
   }
   .media-reveal {
     clip-path: none !important;
