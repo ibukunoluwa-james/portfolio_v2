@@ -1,367 +1,106 @@
+import { ArrowUpRight, ButtonLink } from "./ui";
+import HeroCanvas from "./HeroCanvas";
+import { profile } from "./data";
+
+const lines = [
+  { text: "Backend engineer", tone: "text-fg" },
+  { text: "building payments and", tone: "text-fg" },
+  { text: "fintech infrastructure.", tone: "text-muted" },
+];
+
+const places = [
+  { label: "Now", name: "Flutterwave", detail: "Global expansion and payment partnerships intern", href: "#experience" },
+  { label: "Built", name: "Solvo", detail: "Cross-border payroll, solo", href: "#work" },
+  { label: "Built", name: "Revo", detail: "Revenue collection for states", href: "#work" },
+  { label: "Past", name: "ITEX", detail: "Software engineering intern, POS geofencing", href: "#experience" },
+];
+
 export default function Hero() {
   return (
     <section
-      id="home"
-      style={{
-        background: "var(--color-background-primary)",
-        padding: "72px 52px 80px",
-      }}
+      id="top"
+      aria-labelledby="hero-title"
+      className="relative flex min-h-[100svh] flex-col overflow-hidden"
     >
-      <div
-        style={{
-          maxWidth: 1200,
-          margin: "0 auto",
-          display: "grid",
-          gridTemplateColumns: "1.1fr 1fr",
-          gap: 48,
-          alignItems: "center",
-        }}
-        className="hero-grid"
-      >
-        {/* Left Column */}
-        <div>
-          {/* Status Pill */}
-          <div
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 8,
-              borderRadius: 999,
-              background: "var(--color-background-secondary)",
-              border: "0.5px solid var(--color-border-tertiary)",
-              padding: "6px 14px",
-              marginBottom: 32,
-            }}
-          >
-            <span
-              style={{
-                width: 7,
-                height: 7,
-                borderRadius: "50%",
-                background: "#4CAF50",
-                display: "inline-block",
-              }}
-            />
-            <span style={{ fontSize: 12, color: "var(--color-text-secondary)" }}>
-              Available for new projects
-            </span>
-          </div>
-
-          {/* Name */}
-          <h1
-            style={{
-              fontSize: 64,
-              fontWeight: 500,
-              letterSpacing: -3,
-              lineHeight: 1.0,
-              marginBottom: 8,
-              marginTop: 0,
-            }}
-            className="hero-name"
-          >
-            <span style={{ color: "var(--color-text-primary)" }}>James</span>
-            <br />
-            <span style={{ color: "#C95A14" }}>Ibukunoluwa</span>
-          </h1>
-
-          {/* Role */}
-          <p
-            style={{
-              fontSize: 19,
-              color: "var(--color-text-secondary)",
-              letterSpacing: -0.3,
-              marginBottom: 22,
-              marginTop: 0,
-            }}
-          >
-            Software Developer
+      <HeroCanvas />
+      <div className="mx-auto relative flex w-full max-w-[88rem] flex-1 flex-col px-5 pt-28 pb-10 sm:px-8 md:pt-32 md:pb-12 lg:px-12">
+        <div
+          className="hero-fade flex flex-wrap items-center gap-x-4 gap-y-2"
+          style={{ "--d": "0.05s" } as React.CSSProperties}
+        >
+          <p className="text-sm text-muted">
+            {profile.name}. Based in Lagos, Nigeria, and open to remote work.
           </p>
-
-          {/* Bio */}
-          <p
-            style={{
-              fontSize: 15,
-              color: "var(--color-text-secondary)",
-              lineHeight: 1.75,
-              maxWidth: 460,
-              marginBottom: 40,
-              marginTop: 0,
-            }}
-          >
-            I craft elegant digital experiences that blend beautiful design with
-            powerful functionality — specializing in modern web applications that
-            users love.
-          </p>
-
-          {/* CTA Buttons */}
-          <div
-            style={{
-              display: "flex",
-              gap: 12,
-              marginBottom: 52,
-            }}
-            className="hero-buttons"
-          >
-            <a
-              href="#projects"
-              style={{
-                background: "#C95A14",
-                color: "white",
-                borderRadius: 999,
-                padding: "13px 30px",
-                fontSize: 14,
-                fontWeight: 500,
-                textDecoration: "none",
-                border: "none",
-              }}
-            >
-              View my work
-            </a>
-            <a
-              href="#contact"
-              style={{
-                background: "transparent",
-                color: "var(--color-text-primary)",
-                borderRadius: 999,
-                padding: "13px 30px",
-                fontSize: 14,
-                fontWeight: 500,
-                textDecoration: "none",
-                border: "0.5px solid var(--color-border-primary)",
-              }}
-            >
-              Get in touch
-            </a>
-          </div>
-
-          {/* Stats Row */}
-          {/* <div
-            style={{
-              display: "flex",
-              gap: 48,
-              alignItems: "flex-start",
-            }}
-          >
-            {[
-              { num: "3+", label: "Years experience" },
-              { num: "50+", label: "Projects shipped" },
-              { num: "20+", label: "Happy clients" },
-            ].map((stat, i) => (
-              <div
-                key={stat.label}
-                style={{
-                  display: "flex",
-                  alignItems: "flex-start",
-                  gap: 48,
-                }}
-              >
-                {i > 0 && (
-                  <div
-                    style={{
-                      width: 0.5,
-                      height: 40,
-                      background: "var(--color-border-tertiary)",
-                      flexShrink: 0,
-                      marginRight: 0,
-                    }}
-                  />
-                )}
-                <div>
-                  <div
-                    style={{
-                      fontSize: 26,
-                      fontWeight: 500,
-                      letterSpacing: -0.5,
-                      color: "var(--color-text-primary)",
-                    }}
-                  >
-                    {stat.num}
-                  </div>
-                  <div
-                    style={{
-                      fontSize: 12,
-                      color: "var(--color-text-tertiary)",
-                      marginTop: 3,
-                    }}
-                  >
-                    {stat.label}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div> */}
         </div>
 
-        {/* Right Column — Profile Card */}
-        <div style={{ display: "flex", justifyContent: "center" }}>
-          <div
-            style={{
-              background: "var(--color-background-secondary)",
-              border: "0.5px solid var(--color-border-tertiary)",
-              borderRadius: 24,
-              padding: "32px 28px",
-              width: 300,
-              position: "relative",
-              textAlign: "center",
-            }}
-            className="hero-card"
+        <div className="flex flex-1 items-center py-10 md:py-12">
+          <h1
+            id="hero-title"
+            className="font-display text-[clamp(2.75rem,7.4vw,8rem)] leading-[0.96] font-semibold tracking-[-0.02em]"
           >
-            {/* Top-right badge */}
-            <div
-              style={{
-                position: "absolute",
-                top: -18,
-                right: -28,
-                background: "var(--color-background-primary)",
-                border: "0.5px solid var(--color-border-tertiary)",
-                borderRadius: 12,
-                padding: "9px 15px",
-                fontSize: 12,
-                fontWeight: 500,
-                display: "flex",
-                alignItems: "center",
-                gap: 6,
-              }}
-            >
+            {lines.map((line, i) => (
               <span
-                style={{
-                  width: 7,
-                  height: 7,
-                  borderRadius: "50%",
-                  background: "#C95A14",
-                  display: "inline-block",
-                }}
-              />
-              Open to work
-            </div>
-
-            {/* Bottom-left badge */}
-            <div
-              style={{
-                position: "absolute",
-                bottom: -18,
-                left: -28,
-                background: "var(--color-background-primary)",
-                border: "0.5px solid var(--color-border-tertiary)",
-                borderRadius: 12,
-                padding: "9px 15px",
-                fontSize: 12,
-                fontWeight: 500,
-                display: "flex",
-                alignItems: "center",
-                gap: 6,
-              }}
-            >
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="#C95A14"
+                key={line.text}
+                className="hero-line block overflow-hidden pb-[0.06em]"
+                style={{ "--n": i } as React.CSSProperties}
               >
-                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-              </svg>
-              Top-rated Developer
-            </div>
+                <span className={line.tone}>{line.text}</span>
+              </span>
+            ))}
+          </h1>
+        </div>
 
-            {/* Avatar */}
-            <div
-              style={{
-                width: 72,
-                height: 72,
-                borderRadius: "50%",
-                background: "#C95A14",
-                color: "white",
-                fontSize: 24,
-                fontWeight: 500,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                margin: "0 auto 16px",
-              }}
-            >
-              JI
-            </div>
-
-            {/* Name */}
-            <div style={{ fontSize: 17, fontWeight: 500, marginBottom: 4 }}>
-              James Ibukunoluwa
-            </div>
-
-            {/* Role */}
-            <div
-              style={{
-                fontSize: 13,
-                color: "var(--color-text-secondary)",
-                marginBottom: 22,
-              }}
-            >
-              Software Developer
-            </div>
-
-            {/* Divider */}
-            <div
-              style={{
-                height: 0.5,
-                background: "var(--color-border-tertiary)",
-                marginBottom: 18,
-              }}
-            />
-
-            {/* Skills pills */}
-            <div
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                gap: 7,
-                justifyContent: "center",
-              }}
-            >
-              {[
-                { label: "React", highlighted: true },
-                { label: "Node.js", highlighted: true },
-                { label: "Next.js", highlighted: true },
-                { label: "TypeScript", highlighted: false },
-                { label: "Express.js", highlighted: false },
-                { label: "Rust", highlighted: false },
-              ].map((skill) => (
-                <span
-                  key={skill.label}
-                  style={{
-                    fontSize: 11,
-                    borderRadius: 999,
-                    padding: "4px 10px",
-                    background: skill.highlighted
-                      ? "#FDF0E8"
-                      : "var(--color-background-primary)",
-                    color: skill.highlighted
-                      ? "#7A3209"
-                      : "var(--color-text-secondary)",
-                    border: `0.5px solid ${
-                      skill.highlighted
-                        ? "#F4C99A"
-                        : "var(--color-border-tertiary)"
-                    }`,
-                  }}
-                >
-                  {skill.label}
-                </span>
-              ))}
+        <div className="grid grid-cols-1 gap-10 border-t border-line pt-8 lg:grid-cols-12 lg:gap-12">
+          <div
+            className="hero-fade lg:col-span-5"
+            style={{ "--d": "0.7s" } as React.CSSProperties}
+          >
+            <p className="max-w-lg text-lg leading-relaxed text-pretty text-muted">
+              I&apos;m Ibukunoluwa. I build the parts of a payment system that
+              can&apos;t afford to be wrong: append-only ledgers, idempotent
+              settlement and payroll tax that has to be right in three countries
+              at once. I&apos;m currently an intern at Flutterwave, and I
+              previously shipped a geofencing fix for 30,000+ POS terminals at
+              ITEX.
+            </p>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <ButtonLink href="#work">See my work</ButtonLink>
+              <ButtonLink href="#contact" variant="secondary">
+                Hire me
+              </ButtonLink>
             </div>
           </div>
+
+          <ul
+            className="hero-fade lg:col-span-6 lg:col-start-7"
+            aria-label="Where I work and what I've built"
+            style={{ "--d": "0.85s" } as React.CSSProperties}
+          >
+            {places.map((p) => (
+              <li
+                key={p.name}
+                className="border-b border-line first:border-t lg:first:border-t-0"
+              >
+                <a
+                  href={p.href}
+                  className="group grid grid-cols-[4.5rem_minmax(0,1fr)_auto] items-baseline gap-x-4 py-3.5"
+                >
+                  <span className="text-sm text-muted">{p.label}</span>
+                  <span className="min-w-0">
+                    <span className="font-display text-xl tracking-[-0.01em] transition-colors duration-200 group-hover:text-muted md:text-2xl">
+                      {p.name}
+                    </span>
+                    <span className="mt-0.5 block text-sm text-muted sm:mt-0 sm:ml-3 sm:inline">
+                      {p.detail}
+                    </span>
+                  </span>
+                  <ArrowUpRight className="size-4 text-muted transition-[transform,color] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
-
-      <style>{`
-        @media (max-width: 767px) {
-          .hero-grid { grid-template-columns: 1fr !important; }
-          .hero-name { font-size: 40px !important; }
-          .hero-card { width: 100% !important; }
-          .hero-buttons a { flex: 1; text-align: center; }
-        }
-        @media (max-width: 767px) {
-          section#home { padding: 48px 24px 60px !important; }
-        }
-      `}</style>
     </section>
   );
 }

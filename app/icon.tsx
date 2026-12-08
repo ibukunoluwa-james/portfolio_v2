@@ -13,7 +13,9 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#C95A14",
+          // Literal hex: CSS custom properties aren't available inside
+          // ImageResponse. Matches --color-accent-strong.
+          background: "#141413",
           borderRadius: 6,
         }}
       >
@@ -21,7 +23,7 @@ export default function Icon() {
           style={{
             fontSize: 14,
             fontWeight: 700,
-            color: "white",
+            color: "#f1f0ec",
             letterSpacing: "-0.5px",
             fontFamily: "sans-serif",
           }}

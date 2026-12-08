@@ -2,43 +2,88 @@
 
 import { useEffect, useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
+import Reveal from "./Reveal";
+import { Container } from "./ui";
+import { profile, socialLinks } from "./data";
 
 const SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID ?? "";
 const TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID ?? "";
 const PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY ?? "";
 
+const topics = ["Full-time role", "Contract work", "Something else"];
 type Status = "idle" | "sending" | "sent" | "error";
 
-export default function Contact() {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [subject, setSubject] = useState("");
-  const [message, setMessage] = useState("");
-  const [status, setStatus] = useState<Status>("idle");
-  const [errorMsg, setErrorMsg] = useState("");
-  const [toastVisible, setToastVisible] = useState(false);
-  const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+const field =
+  "w-full rounded-xl border border-line bg-surface px-4 py-3 text-base text-fg placeholder:text-muted/70 transition-colors duration-150 hover:border-muted/50 focus:border-accent focus:outline-none";
 
+function LagosTime() {
+  const [time, setTime] = useState<string | null>(null);
   useEffect(() => {
-    const timerRef = toastTimerRef;
-    return () => {
-      if (timerRef.current) clearTimeout(timerRef.current);
-    };
+    const fmt = new Intl.DateTimeFormat("en-NG", {
+      timeZone: profile.timeZone,
+      hour: "numeric",
+      minute: "2-digit",
+      hour12: true,
+    });
+    const tick = () => setTime(fmt.format(new Date()));
+    tick();
+    const id = window.setInterval(tick, 15000);
+    return () => window.clearInterval(id);
   }, []);
+  return (
+    <p className="mt-6 text-sm text-muted">
+      {time ? (
+        <>
+          It&apos;s <span className="text-fg tabular-nums">{time}</span> in Lagos (WAT, UTC+1).
+        </>
+      ) : (
+        "Based in Lagos (WAT, UTC+1)."
+      )}
+    </p>
+  );
+}
 
-  const showToast = () => {
-    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
-    setToastVisible(true);
-    toastTimerRef.current = setTimeout(() => setToastVisible(false), 4000);
+export default function Contact() {
+  const [status, setStatus] = useState<Status>("idle");
+  const [error, setError] = useState("");
+  const [copied, setCopied] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      window.clearTimeout(timer.current);
+      timer.current = window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      window.location.href = `mailto:${profile.email}`;
+    }
   };
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (status === "sending") return;
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    const name = String(data.get("name") ?? "").trim();
+    const email = String(data.get("email") ?? "").trim();
+    const message = String(data.get("message") ?? "").trim();
+
+    if (!name || !/^\S+@\S+\.\S+$/.test(email) || !message) {
+      setStatus("error");
+      setError("Please add your name, a valid email and a short message.");
+      return;
+    }
+    if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
+      setStatus("error");
+      setError(`The form isn't connected yet. Email ${profile.email} and it will reach me.`);
+      return;
+    }
 
     setStatus("sending");
-    setErrorMsg("");
-
+    setError("");
     try {
       await emailjs.send(
         SERVICE_ID,
@@ -46,501 +91,133 @@ export default function Contact() {
         {
           from_name: name,
           from_email: email,
-          subject: subject.trim() || "Portfolio contact",
+          subject: String(data.get("topic") ?? "") || "Portfolio contact",
           message,
         },
         { publicKey: PUBLIC_KEY }
       );
       setStatus("sent");
-      setName("");
-      setEmail("");
-      setSubject("");
-      setMessage("");
-      showToast();
+      form.reset();
     } catch (err) {
       setStatus("error");
-      setErrorMsg(
-        err instanceof Error ? err.message : "Something went wrong. Try again."
-      );
+      setError(err instanceof Error ? err.message : "Something went wrong. Try again.");
     }
   };
 
   return (
-    <section
-      id="contact"
-      style={{
-        background: "var(--color-background-tertiary)",
-        padding: "88px 52px",
-      }}
-    >
-      <div style={{ maxWidth: 1200, margin: "0 auto" }}>
-      {/* Section Header */}
-      <div style={{ textAlign: "center", marginBottom: 60 }}>
-        <div
-          style={{
-            fontSize: 11,
-            fontWeight: 500,
-            letterSpacing: 1.4,
-            color: "#C95A14",
-            textTransform: "uppercase",
-            marginBottom: 12,
-          }}
-        >
-          CONTACT
-        </div>
-        <h2
-          style={{
-            fontSize: 42,
-            fontWeight: 500,
-            letterSpacing: -1.8,
-            margin: "0 0 12px",
-          }}
-        >
-          Let&apos;s work together
-        </h2>
-        <p
-          style={{
-            fontSize: 15,
-            color: "var(--color-text-secondary)",
-            margin: 0,
-          }}
-        >
-          Have a project in mind or just want to say hello? I&apos;d love to hear
-          from you.
-        </p>
-      </div>
-
-      {/* Grid */}
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.5fr)",
-          gap: 28,
-        }}
-        className="contact-grid"
-      >
-          {/* Left Column */}
-          <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-            {/* Availability Banner */}
-            <div
-              style={{
-                background: "#C95A14",
-                borderRadius: 12,
-                padding: "22px 20px",
-                display: "flex",
-                alignItems: "center",
-                gap: 14,
-              }}
+    <section id="contact" aria-labelledby="contact-title" className="border-t border-line bg-surface/40 py-20 md:py-32">
+      <Container>
+        <Reveal>
+          <h2
+            id="contact-title"
+            className="max-w-4xl font-display text-[clamp(2.75rem,7vw,6.5rem)] leading-[0.98] tracking-[-0.03em] text-balance"
+          >
+            Have a role in mind? Let&apos;s talk.
+          </h2>
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-pretty text-muted md:text-lg">
+            Open to full-time and contract roles, remote or in Lagos. Email is the fastest way to reach me.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href={`mailto:${profile.email}`}
+              className="font-display text-2xl tracking-[-0.02em] underline decoration-line decoration-1 underline-offset-8 transition-colors duration-200 hover:text-muted hover:decoration-muted md:text-4xl"
             >
-              <div
-                style={{
-                  width: 36,
-                  height: 36,
-                  borderRadius: "50%",
-                  background: "rgba(255,255,255,0.2)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  flexShrink: 0,
-                }}
-              >
-                <div
-                  style={{
-                    width: 12,
-                    height: 12,
-                    borderRadius: "50%",
-                    background: "white",
-                  }}
-                />
+              {profile.email}
+            </a>
+            <button
+              type="button"
+              onClick={copy}
+              aria-label="Copy email address"
+              className="inline-flex min-h-10 min-w-[4.5rem] items-center justify-center rounded-full border border-line bg-surface px-4 text-sm font-medium transition-[border-color,transform] duration-150 hover:border-muted/60 active:scale-95"
+            >
+              <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
+            </button>
+          </div>
+        </Reveal>
+
+        <div className="mt-16 grid gap-14 border-t border-line pt-12 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-4">
+            <h3 className="font-display text-2xl tracking-[-0.02em]">Elsewhere</h3>
+            <ul className="mt-5 border-t border-line">
+              {[
+                ...socialLinks.map((l) => ({ label: l.label, value: l.handle, href: l.href })),
+                { label: "Résumé", value: "Download PDF", href: profile.resumeUrl },
+              ].map((l) => (
+                <li key={l.label} className="border-b border-line">
+                  <a
+                    href={l.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-baseline justify-between gap-4 py-3.5"
+                  >
+                    <span className="font-display text-lg transition-colors duration-200 group-hover:text-muted">
+                      {l.label}
+                    </span>
+                    <span className="truncate text-sm text-muted">{l.value}</span>
+                    <span className="sr-only">(opens in a new tab)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <LagosTime />
+          </Reveal>
+
+          <Reveal className="lg:col-span-7 lg:col-start-6" delay={0.1}>
+            <h3 className="font-display text-2xl tracking-[-0.02em]">Send a message</h3>
+            <p className="mt-2 text-base text-muted">Tell me about the role or project, and I&apos;ll get back to you.</p>
+            <form onSubmit={submit} noValidate className="mt-7 flex flex-col gap-5">
+              <fieldset>
+                <legend className="mb-2.5 text-sm text-muted">What&apos;s this about?</legend>
+                <div className="flex flex-wrap gap-2">
+                  {topics.map((t, i) => (
+                    <label key={t} className="cursor-pointer">
+                      <input type="radio" name="topic" value={t} defaultChecked={i === 0} className="peer sr-only" />
+                      <span className="inline-flex min-h-10 items-center rounded-full border border-line bg-surface px-4 text-sm font-medium text-muted transition-colors duration-150 hover:border-muted/60 peer-checked:border-fg peer-checked:bg-fg peer-checked:text-bg peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent">
+                        {t}
+                      </span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="contact-name" className="mb-2 block text-sm text-muted">Name</label>
+                  <input id="contact-name" name="name" autoComplete="name" className={field} />
+                </div>
+                <div>
+                  <label htmlFor="contact-email" className="mb-2 block text-sm text-muted">Email</label>
+                  <input id="contact-email" name="email" type="email" autoComplete="email" className={field} />
+                </div>
               </div>
               <div>
-                <div
-                  style={{ fontSize: 14, fontWeight: 500, color: "white" }}
-                >
-                  Available for work
-                </div>
-                <div
-                  style={{
-                    fontSize: 12,
-                    color: "rgba(255,255,255,0.72)",
-                    marginTop: 2,
-                  }}
-                >
-                  Open to freelance &amp; full-time roles
-                </div>
-              </div>
-            </div>
-
-            {/* Info Rows */}
-            {[
-              {
-                icon: (
-                  <svg
-                    width="17"
-                    height="17"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="#C95A14"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <rect x="2" y="4" width="20" height="16" rx="2" />
-                    <path d="M22 4L12 13 2 4" />
-                  </svg>
-                ),
-                label: "EMAIL",
-                value: "theibukunjames@gmail.com",
-              },
-              {
-                icon: (
-                  <svg
-                    width="17"
-                    height="17"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="#C95A14"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
-                    <circle cx="12" cy="10" r="3" />
-                  </svg>
-                ),
-                label: "LOCATION",
-                value: "Remote — worldwide",
-              },
-              {
-                icon: (
-                  <svg
-                    width="17"
-                    height="17"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="#C95A14"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <circle cx="12" cy="12" r="10" />
-                    <polyline points="12 6 12 12 16 14" />
-                  </svg>
-                ),
-                label: "RESPONSE TIME",
-                value: "Within 24 hours",
-              },
-            ].map((row) => (
-              <div
-                key={row.label}
-                style={{
-                  background: "var(--color-background-primary)",
-                  border: "0.5px solid var(--color-border-tertiary)",
-                  borderRadius: 12,
-                  padding: "18px 20px",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 14,
-                }}
-              >
-                <div
-                  style={{
-                    width: 38,
-                    height: 38,
-                    borderRadius: 8,
-                    background: "#FDF0E8",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    flexShrink: 0,
-                  }}
-                >
-                  {row.icon}
-                </div>
-                <div>
-                  <div
-                    style={{
-                      fontSize: 11,
-                      color: "var(--color-text-tertiary)",
-                      textTransform: "uppercase",
-                      letterSpacing: 0.8,
-                      marginBottom: 3,
-                    }}
-                  >
-                    {row.label}
-                  </div>
-                  <div
-                    style={{
-                      fontSize: 13,
-                      fontWeight: 500,
-                      color: "var(--color-text-primary)",
-                    }}
-                  >
-                    {row.value}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Right Column — Contact Form */}
-          <div
-            style={{
-              background: "var(--color-background-primary)",
-              border: "0.5px solid var(--color-border-tertiary)",
-              borderRadius: 12,
-              padding: "32px 28px",
-            }}
-          >
-            <form onSubmit={handleSubmit}>
-              {/* Row 1 — Name + Email */}
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "1fr 1fr",
-                  gap: 16,
-                  marginBottom: 16,
-                }}
-                className="contact-form-row"
-              >
-                <div>
-                  <label
-                    style={{
-                      fontSize: 12,
-                      color: "var(--color-text-secondary)",
-                      display: "block",
-                      marginBottom: 7,
-                    }}
-                  >
-                    Your name
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="Jordan Smith"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    required
-                    style={{
-                      width: "100%",
-                      padding: "10px 14px",
-                      border: "0.5px solid var(--color-border-tertiary)",
-                      borderRadius: 8,
-                      fontSize: 14,
-                      color: "var(--color-text-primary)",
-                      background: "var(--color-background-secondary)",
-                      outline: "none",
-                      fontFamily: "inherit",
-                    }}
-                  />
-                </div>
-                <div>
-                  <label
-                    style={{
-                      fontSize: 12,
-                      color: "var(--color-text-secondary)",
-                      display: "block",
-                      marginBottom: 7,
-                    }}
-                  >
-                    Email address
-                  </label>
-                  <input
-                    type="email"
-                    placeholder="you@example.com"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                    style={{
-                      width: "100%",
-                      padding: "10px 14px",
-                      border: "0.5px solid var(--color-border-tertiary)",
-                      borderRadius: 8,
-                      fontSize: 14,
-                      color: "var(--color-text-primary)",
-                      background: "var(--color-background-secondary)",
-                      outline: "none",
-                      fontFamily: "inherit",
-                    }}
-                  />
-                </div>
-              </div>
-
-              {/* Row 2 — Subject */}
-              <div style={{ marginBottom: 16 }}>
-                <label
-                  style={{
-                    fontSize: 12,
-                    color: "var(--color-text-secondary)",
-                    display: "block",
-                    marginBottom: 7,
-                  }}
-                >
-                  Subject
-                </label>
-                <input
-                  type="text"
-                  placeholder="Project inquiry"
-                  value={subject}
-                  onChange={(e) => setSubject(e.target.value)}
-                  style={{
-                    width: "100%",
-                    padding: "10px 14px",
-                    border: "0.5px solid var(--color-border-tertiary)",
-                    borderRadius: 8,
-                    fontSize: 14,
-                    color: "var(--color-text-primary)",
-                    background: "var(--color-background-secondary)",
-                    outline: "none",
-                    fontFamily: "inherit",
-                  }}
-                />
-              </div>
-
-              {/* Row 3 — Message */}
-              <div style={{ marginBottom: 16 }}>
-                <label
-                  style={{
-                    fontSize: 12,
-                    color: "var(--color-text-secondary)",
-                    display: "block",
-                    marginBottom: 7,
-                  }}
-                >
-                  Message
-                </label>
+                <label htmlFor="contact-message" className="mb-2 block text-sm text-muted">Message</label>
                 <textarea
-                  placeholder="Tell me about your project..."
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  required
-                  style={{
-                    width: "100%",
-                    padding: "10px 14px",
-                    border: "0.5px solid var(--color-border-tertiary)",
-                    borderRadius: 8,
-                    fontSize: 14,
-                    color: "var(--color-text-primary)",
-                    background: "var(--color-background-secondary)",
-                    outline: "none",
-                    fontFamily: "inherit",
-                    height: 108,
-                    resize: "none",
-                  }}
+                  id="contact-message"
+                  name="message"
+                  rows={4}
+                  placeholder="The role or project, and how I can help"
+                  className={`${field} resize-y`}
                 />
               </div>
-
-              {/* Submit Button */}
-              <button
-                type="submit"
-                disabled={status === "sending"}
-                style={{
-                  width: "100%",
-                  padding: 13,
-                  background: "#C95A14",
-                  color: "white",
-                  border: "none",
-                  borderRadius: 8,
-                  fontSize: 14,
-                  fontWeight: 500,
-                  cursor: status === "sending" ? "not-allowed" : "pointer",
-                  opacity: status === "sending" ? 0.7 : 1,
-                  fontFamily: "inherit",
-                  marginTop: 4,
-                }}
-              >
-                {status === "sending" ? "Sending..." : "Send message"}
-              </button>
-
-              {status === "error" && (
-                <div
-                  style={{
-                    marginTop: 12,
-                    fontSize: 13,
-                    color: "#b91c1c",
-                    textAlign: "center",
-                  }}
+              <div className="flex flex-wrap items-center gap-4">
+                <button
+                  type="submit"
+                  disabled={status === "sending"}
+                  className="inline-flex min-h-11 items-center justify-center rounded-full bg-fg px-6 text-sm font-medium text-bg transition-[background-color,transform] duration-150 hover:bg-fg/85 active:scale-[0.97] disabled:opacity-60"
                 >
-                  {errorMsg || "Could not send message. Please try again."}
+                  {status === "sending" ? "Sending…" : "Send message"}
+                </button>
+                <div aria-live="polite" className="text-sm">
+                  {status === "sent" ? (
+                    <span className="text-success">Thanks, your message is on its way.</span>
+                  ) : null}
+                  {status === "error" ? <span className="text-red-500 dark:text-red-400">{error}</span> : null}
                 </div>
-              )}
+              </div>
             </form>
-          </div>
+          </Reveal>
         </div>
-      </div>
-
-      {/* Success Toast */}
-      <div
-        role="status"
-        aria-live="polite"
-        style={{
-          position: "fixed",
-          bottom: 24,
-          right: 24,
-          zIndex: 9999,
-          background: "#0f172a",
-          color: "white",
-          padding: "14px 18px",
-          borderRadius: 10,
-          boxShadow: "0 10px 30px rgba(0,0,0,0.25)",
-          display: "flex",
-          alignItems: "center",
-          gap: 12,
-          fontSize: 14,
-          fontFamily: "inherit",
-          minWidth: 260,
-          maxWidth: 360,
-          opacity: toastVisible ? 1 : 0,
-          transform: toastVisible ? "translateY(0)" : "translateY(12px)",
-          pointerEvents: toastVisible ? "auto" : "none",
-          transition: "opacity 220ms ease, transform 220ms ease",
-        }}
-      >
-        <div
-          style={{
-            width: 28,
-            height: 28,
-            borderRadius: "50%",
-            background: "#16a34a",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            flexShrink: 0,
-          }}
-        >
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="white"
-            strokeWidth="3"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <polyline points="20 6 9 17 4 12" />
-          </svg>
-        </div>
-        <div style={{ flex: 1 }}>
-          <div style={{ fontWeight: 500 }}>Message sent</div>
-          <div
-            style={{
-              fontSize: 12,
-              color: "rgba(255,255,255,0.7)",
-              marginTop: 2,
-            }}
-          >
-            Thanks — I&apos;ll get back to you shortly.
-          </div>
-        </div>
-      </div>
-
-      <style>{`
-        @media (max-width: 767px) {
-          .contact-grid { grid-template-columns: 1fr !important; }
-          .contact-form-row { grid-template-columns: 1fr !important; }
-          section#contact { padding: 64px 24px !important; }
-        }
-      `}</style>
+      </Container>
     </section>
   );
 }

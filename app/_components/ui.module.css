@@ -1,0 +1,184 @@
+/* Shared primitives. Component modules own layout; this owns skin. */
+
+.section {
+  padding: var(--section-y) var(--gutter);
+}
+
+.sectionWhite {
+  composes: section;
+  background: var(--color-surface);
+  --surface-card: var(--color-surface-sunken);
+  --surface-chip: var(--color-surface);
+}
+
+.sectionTinted {
+  composes: section;
+  background: var(--color-page);
+  --surface-card: var(--color-surface);
+  --surface-chip: var(--color-surface-sunken);
+}
+
+.shell {
+  max-width: var(--shell);
+  margin-inline: auto;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  max-width: 46rem;
+  margin-bottom: var(--s-12);
+}
+
+/* Small uppercase labels. Sans, not mono: mono is reserved for data
+   (numbers, dates, metrics, tech names) so it keeps meaning something. */
+.label {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--color-ink-faint);
+}
+
+/* Orange is kept for CTAs and the surname; eyebrows stay neutral. */
+.eyebrow {
+  composes: label;
+}
+
+.title {
+  font-size: var(--fs-xl);
+  font-stretch: var(--stretch-display);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-title);
+  font-weight: var(--fw-semibold);
+  text-wrap: balance;
+}
+
+.lede {
+  font-size: var(--fs-md);
+  line-height: var(--lh-snug);
+  color: var(--color-ink-muted);
+  max-width: 52ch;
+}
+
+/* Reserved for project tiles and the contact form. Everything else is an
+   open layout — when every block is boxed, the box stops meaning anything. */
+.card {
+  background: var(--surface-card);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+}
+
+.subTitle {
+  font-size: var(--fs-lg);
+  font-stretch: var(--stretch-display);
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.02em;
+  line-height: var(--lh-snug);
+}
+
+.rule {
+  height: 1px;
+  background: var(--color-line);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  padding: var(--s-3) var(--s-6);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background var(--dur) var(--ease),
+    border-color var(--dur) var(--ease), color var(--dur) var(--ease),
+    transform var(--dur-fast) var(--ease);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btnPrimary {
+  background: var(--color-accent-strong);
+  color: var(--color-on-accent);
+}
+
+.btnPrimary:hover {
+  background: var(--color-accent-deep);
+}
+
+.btnGhost {
+  border-color: var(--color-line-strong);
+  color: var(--color-ink);
+}
+
+.btnGhost:hover {
+  border-color: var(--color-line-heavy);
+  background: var(--surface-chip);
+}
+
+/* Compact secondary action. Still a 32px target, above the 24px minimum. */
+.btnSmall {
+  composes: btn btnGhost;
+  min-height: 32px;
+  padding: var(--s-1) var(--s-4);
+}
+
+.pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+  padding: var(--s-1) var(--s-3);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-line);
+  background: var(--surface-chip);
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+}
+
+/* Signature device: a mono, tabular-figure strip of measured facts. */
+.metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: var(--color-ink-faint);
+}
+
+.metric {
+  padding-inline: var(--s-5);
+  border-left: 1px solid var(--color-line);
+}
+
+.metric:first-child {
+  padding-left: 0;
+  border-left: none;
+}
+
+/* Once the strip would wrap, a divided row turns into ragged indents —
+   stack it instead. */
+@media (max-width: 639px) {
+  .metrics {
+    flex-direction: column;
+    gap: var(--s-1);
+  }
+
+  .metric {
+    padding-inline: 0;
+    border-left: none;
+  }
+}
+
+.metricValue {
+  color: var(--color-ink);
+  font-weight: var(--fw-medium);
+}
